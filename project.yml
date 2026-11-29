@@ -1,5 +1,6 @@
 name: Locus
 options:
+  developmentLanguage: en
   bundleIdPrefix: com.chrismack
   deploymentTarget:
     iOS: "18.0"

@@ -249,20 +249,21 @@ struct MapHomeView: View {
 
     private var mapChromeButtons: some View {
         HStack(spacing: 4) {
-            chromeIconButton("square.3.layers.3d") {
+            chromeIconButton("square.3.layers.3d", label: "Change map style") {
                 session.mapStyleIndex = (session.mapStyleIndex + 1) % 3
             }
-            chromeIconButton("point.topleft.down.to.point.bottomright.curvepath") {
+            chromeIconButton("point.topleft.down.to.point.bottomright.curvepath", label: "Routes") {
                 showRouteSheet = true
             }
-            chromeIconButton(drawMode ? "pencil.tip.crop.circle.badge.minus" : "pencil.tip.crop.circle") {
+            chromeIconButton(drawMode ? "pencil.tip.crop.circle.badge.minus" : "pencil.tip.crop.circle",
+                             label: drawMode ? "Stop drawing" : "Draw route") {
                 drawMode.toggle()
                 if !drawMode { drawnPath.removeAll() }
             }
             .foregroundStyle(drawMode ? LocusTheme.accentSecondary : .primary)
 
             if session.pin != nil {
-                chromeIconButton("star.circle") {
+                chromeIconButton("star.circle", label: "Save to favorites") {
                     if let pin = session.pin {
                         let name = session.suggestedFavoriteName(for: pin, fallback: pinPlaceName)
                         session.addFavorite(name: name, coordinate: pin)
@@ -322,7 +323,7 @@ struct MapHomeView: View {
         }
     }
 
-    private func chromeIconButton(_ systemName: String, action: @escaping () -> Void) -> some View {
+    private func chromeIconButton(_ systemName: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.body.weight(.semibold))
@@ -331,6 +332,7 @@ struct MapHomeView: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.primary)
+        .accessibilityLabel(label)
     }
 
     private func select(completion: MKLocalSearchCompletion) {
@@ -357,7 +359,7 @@ struct MapHomeView: View {
     private func buildRoadRoute() {
         guard let start = routeStart ?? session.simulated ?? session.pin,
               let end = routeEnd else {
-            session.lastError = "Set a route start and end."
+            session.lastError = String(localized: "Set a route start and end.")
             return
         }
         isRouting = true
@@ -380,7 +382,7 @@ struct MapHomeView: View {
     private func playRoute() {
         let path = routeCoords.isEmpty ? drawnPath : routeCoords
         guard path.count >= 2 else {
-            session.lastError = "Build or draw a route first."
+            session.lastError = String(localized: "Build or draw a route first.")
             return
         }
         showRouteSheet = false
@@ -403,7 +405,7 @@ struct MapHomeView: View {
     private func exportGPX() {
         let path = routeCoords.isEmpty ? drawnPath : routeCoords
         guard !path.isEmpty else {
-            session.lastError = "Nothing to export."
+            session.lastError = String(localized: "Nothing to export.")
             return
         }
         let gpx = GPXCodec.export(path)

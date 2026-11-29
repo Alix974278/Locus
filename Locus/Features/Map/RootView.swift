@@ -54,13 +54,13 @@ struct StatusBarView: View {
         case .idle:
             return tunnelConnected ? .notSpoofing : .connectVPN
         case .connecting:
-            return .status("Connecting…")
+            return .status(String(localized: "Connecting…"))
         case .active:
-            return .status("Spoofing")
+            return .status(String(localized: "Spoofing"))
         case .reconnecting:
-            return .status("Reconnecting…")
+            return .status(String(localized: "Reconnecting…"))
         case .dropped(let reason):
-            return .status(reason.isEmpty ? "Disconnected" : "Disconnected — \(reason)")
+            return .status(reason.isEmpty ? String(localized: "Disconnected") : String.localizedStringWithFormat(NSLocalizedString("Disconnected — %@", comment: ""), reason))
         }
     }
 
@@ -82,8 +82,8 @@ struct StatusBarView: View {
 
     private var title: String {
         switch display {
-        case .notSpoofing: return "Not Spoofing"
-        case .connectVPN: return "Connect LocalDevVPN"
+        case .notSpoofing: return String(localized: "Not Spoofing")
+        case .connectVPN: return String(localized: "Connect LocalDevVPN")
         case .status(let text): return text
         }
     }
@@ -189,13 +189,16 @@ struct BottomControlsView: View {
                             .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(Text(mode.title))
                 }
                 Spacer(minLength: 0)
             }
 
             HStack(spacing: 10) {
                 trayIcon("gearshape.fill") { showSettings = true }
+                    .accessibilityLabel("Settings")
                 trayIcon("star.fill") { showPlaces = true }
+                    .accessibilityLabel("Places")
 
                 Button {
                     if session.joystickActive {
@@ -206,7 +209,7 @@ struct BottomControlsView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "dot.circle.and.hand.point.up.left.fill")
-                        Text(session.joystickActive ? "On" : "Joy")
+                        Text(session.joystickActive ? String(localized: "On") : String(localized: "Joy"))
                             .lineLimit(1)
                     }
                     .font(.subheadline.weight(.semibold))
@@ -237,7 +240,7 @@ struct BottomControlsView: View {
                 } else {
                     Button {
                         guard let pin = session.pin else {
-                            session.lastError = "Tap the map to drop a pin first."
+                            session.lastError = String(localized: "Tap the map to drop a pin first.")
                             return
                         }
                         session.teleport(to: pin, pairing: pairing)

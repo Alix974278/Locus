@@ -44,7 +44,7 @@ struct MapDropPin: View {
         .animation(.spring(response: 0.28, dampingFraction: 0.78), value: selected)
         .animation(.easeOut(duration: 0.15), value: isDragging)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(selected ? "Selected pin" : "Map pin")
+        .accessibilityLabel(selected ? String(localized: "Selected pin") : String(localized: "Map pin"))
         .accessibilityHint("Tap to show remove. Touch and hold to drag.")
     }
 

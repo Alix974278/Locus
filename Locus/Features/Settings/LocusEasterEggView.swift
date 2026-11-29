@@ -61,6 +61,7 @@ struct LocusEasterEggView: View {
                                 .contentShape(Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Close")
                         .locusGlass(.interactive, in: Circle())
                         .padding(.trailing, 16)
                         .padding(.top, 12)

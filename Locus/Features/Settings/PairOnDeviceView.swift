@@ -95,10 +95,10 @@ struct PairOnDeviceView: View {
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 12) {
-            step(1, "Tap Start pairing and allow Local Network + Location when asked.")
-            step(2, "Allow notifications — the code can appear as a banner over Settings.")
-            step(3, "Open Settings › Privacy & Security › Developer Mode › Pair with Locus → Pair.")
-            step(4, "Enter your unlock passcode first. On the next prompt, type Locus’s 6-digit code.")
+            step(1, String(localized: "Tap Start pairing and allow Local Network + Location when asked."))
+            step(2, String(localized: "Allow notifications — the code can appear as a banner over Settings."))
+            step(3, String(localized: "Open Settings › Privacy & Security › Developer Mode › Pair with Locus → Pair."))
+            step(4, String(localized: "Enter your unlock passcode first. On the next prompt, type Locus’s 6-digit code."))
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -175,8 +175,8 @@ struct PairOnDeviceView: View {
                 Text("Paired")
                     .font(.title3.weight(.bold))
                 Text(mode == .embedded
-                     ? "Next we’ll set up LocalDevVPN."
-                     : "RPPairing file saved. Connect LocalDevVPN, then teleport.")
+                     ? String(localized: "Next we’ll set up LocalDevVPN.")
+                     : String(localized: "RPPairing file saved. Connect LocalDevVPN, then teleport."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -205,7 +205,7 @@ struct PairOnDeviceView: View {
                 host.acknowledgeFailure()
                 host.start(pairingStore: pairing)
             } label: {
-                Text(host.phase == .idle ? "Start pairing" : "Try again")
+                Text(host.phase == .idle ? String(localized: "Start pairing") : String(localized: "Try again"))
                     .font(.headline)
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
@@ -222,7 +222,7 @@ struct PairOnDeviceView: View {
                     dismiss()
                 }
             } label: {
-                Text(mode == .embedded ? "Continue" : "Done")
+                Text(mode == .embedded ? String(localized: "Continue") : String(localized: "Done"))
                     .font(.headline)
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
@@ -234,9 +234,9 @@ struct PairOnDeviceView: View {
         case .advertising, .deviceConnected, .awaitingPIN:
             Text({
                 switch host.phase {
-                case .awaitingPIN: return "Type the code above into the second Settings prompt."
-                case .deviceConnected: return "Connected — code coming next."
-                default: return "Waiting for iOS to connect… don’t force-quit Locus."
+                case .awaitingPIN: return String(localized: "Type the code above into the second Settings prompt.")
+                case .deviceConnected: return String(localized: "Connected — code coming next.")
+                default: return String(localized: "Waiting for iOS to connect… don’t force-quit Locus.")
                 }
             }())
                 .font(.caption)

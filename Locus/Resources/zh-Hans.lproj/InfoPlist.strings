@@ -1,0 +1,6 @@
+"GPX Track" = "GPX 轨迹";
+"NSLocalNetworkUsageDescription" = "Locus 使用本地网络广播配对服务（用于 iOS 27 配对），并通过 LocalDevVPN 的开发者隧道模拟 GPS 位置。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Locus 会在后台保持定位会话，以便你切换到其他 App 后仍可继续模拟 GPS 位置。";
+"NSLocationWhenInUseUsageDescription" = "Locus 使用你的实际位置，以便将地图移到当前位置，并在传送后回到原处。";
+"Pairing File" = "配对文件";
+"Remote Pairing File" = "远程配对文件";
